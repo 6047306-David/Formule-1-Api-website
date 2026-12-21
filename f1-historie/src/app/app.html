@@ -1,7 +1,20 @@
-<main class="container mt-4">
-  <h1>Formule 1 Historie</h1>
-  <button class="btn btn-danger">Test</button>
-  <span class="material-icons">Menu</span>
-</main>
+<nav class="navbar-expand-md bg-dark navbar-dark px-3">
+  <a class="navbar-brand" routerLink="/seizoenen">F1 Historie</a>
 
-<router-outlet />
+  <button class="btn btn-dark d-md-none" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">
+  <span class="material-icons">menu</span>
+  </button>
+
+  <ul class="navbar-nav navbar-collapse collapse" [class.show]="menuOpen()">
+    <li class="nav-item"><a class="nav-link" routerLink="/seizoenen" routerLinkActive="active">Seizoenen</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/standen" routerLinkActive="active">Standen</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/coureurs" routerLinkActive="active">Coureurs</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/circuits" routerLinkActive="active">Circuits</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/teams" routerLinkActive="active">Teams</a></li>
+
+  </ul>
+</nav>
+
+<main class="container my-4">
+  <router-outlet />
+</main>
