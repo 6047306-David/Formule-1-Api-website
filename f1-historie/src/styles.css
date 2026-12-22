@@ -4,3 +4,37 @@
 body{
     font-family: 'Roboto', sans-serif;
 }
+.logo {
+    background: #dee2e6;
+    color: #212529;
+    font-weight: 700;
+    padding: 0.4rem 1.5rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    margin-right: 1.5rem;
+}
+.navbar-nav{
+    gap: 0.5rem;
+}
+.nav-link{
+    color: #495057;
+}
+
+.nav-link.active{
+    color: #212529;
+    font-weight: 700;
+    border-bottom: 2px solid #212529;
+}
+.race-table {
+    border: 1px solid #dee2ed;
+    border-radius: 0.5rem;
+}
+.race-table .table{
+    --bs-table-hover-bg: #fff3cd;
+}
+.race-table thead th{
+    background: #e9ecef;
+}
+.race-table a:hover {
+    text-decoration: underline;
+}

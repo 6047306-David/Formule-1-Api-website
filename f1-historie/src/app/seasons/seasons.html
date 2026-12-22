@@ -1,1 +1,36 @@
-<p>seasons works!</p>
+<header class="d-flex justify-content-between align-items-end mb-3">
+    <h1 class="h3">Races in seizoen {{ year() }}</h1>
+    <label class="text-secondary small">
+        Kies een jaar (1950-2025)
+        <select #yearSelect class="from-select" (change)="loadRaces(yearSelect.value)">
+            @for (s of seasons(); track s.year){
+                <option [value]="s.year" [selected]="s.year === year()">{{ s.year }}</option>
+            }
+        </select>
+    </label>
+</header>
+
+<section class="table-responsive race-table">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr><th>Ronde</th><th>Race</th><th>Datum</th><th>Circuit</th><th></th></tr>
+        </thead>
+        <tbody>
+            @for (race of races(); track race.raceid) {
+             <tr>
+                <td>{{ race.round_number }}</td>
+                <td><a [routerLink]="['/race', race.raceid]">{{ race.name }}</a></td>
+                <td>{{ race.race_date }} </td>
+                <td>{{ race.circuit }}</td>
+                <td class="text-end">
+                    <a [routerLink]="['/race', race.raceid]" aria-label="Bekijk uitslag">
+                      <span class="material-icons">chevron_right</span>
+                    </a>
+                </td>
+             </tr>
+            } @empty {
+                <tr><td colspan="5">Geen races gevonden voor dit jaar.</td></tr>
+            }
+        </tbody>
+    </table>
+</section>

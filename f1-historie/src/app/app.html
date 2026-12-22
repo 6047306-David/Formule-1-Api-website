@@ -1,19 +1,21 @@
-<nav class="navbar-expand-md bg-dark navbar-dark px-3">
-  <a class="navbar-brand" routerLink="/seizoenen">F1 Historie</a>
+<header class="border-bottom bg-light">
+  <nav class="navbar navbar-expand-md container">
+    <a class="logo" routerLink="/seizoenen">F1 Historie</a>
 
-  <button class="btn btn-dark d-md-none" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">
-  <span class="material-icons">menu</span>
-  </button>
+    <button class="navbar-toggler" type="button" aria-label="Menu" (click)="menuOpen.set(!menuOpen())">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-  <ul class="navbar-nav navbar-collapse collapse" [class.show]="menuOpen()">
-    <li class="nav-item"><a class="nav-link" routerLink="/seizoenen" routerLinkActive="active">Seizoenen</a></li>
-    <li class="nav-item"><a class="nav-link" routerLink="/standen" routerLinkActive="active">Standen</a></li>
-    <li class="nav-item"><a class="nav-link" routerLink="/coureurs" routerLinkActive="active">Coureurs</a></li>
-    <li class="nav-item"><a class="nav-link" routerLink="/circuits" routerLinkActive="active">Circuits</a></li>
-    <li class="nav-item"><a class="nav-link" routerLink="/teams" routerLinkActive="active">Teams</a></li>
 
-  </ul>
-</nav>
+      <ul class="navbar-nav navbar-collapse collapse" [class.show]="menuOpen()">
+        <li class="nav-item"><a class="nav-link" routerLink="/seizoenen" routerLinkActive="active">Seizoenen</a></li>
+         <li class="nav-item"><a class="nav-link" routerLink="/standen" routerLinkActive="active">Standen</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/coureurs" routerLinkActive="active">Coureurs</a></li>
+           <li class="nav-item"><a class="nav-link" routerLink="/circuits" routerLinkActive="active">Circuits</a></li>
+            <li class="nav-item"><a class="nav-link" routerLink="/teams" routerLinkActive="active">Teams</a></li>
+      </ul>
+  </nav>
+</header>
 
 <main class="container my-4">
   <router-outlet />
