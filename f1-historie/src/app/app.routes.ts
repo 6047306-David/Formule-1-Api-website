@@ -11,6 +11,7 @@ export const routes: Routes = [
     { path: 'race/:id', component: RaceDetail},
     { path: 'standen', component: Standings},
     { path: 'coureurs', component: Drivers},
+    { path: 'coureurs/:id', component: Drivers},
     { path: 'circuits', component: Circuits},
     { path: 'teams', component: Teams},
 ];
