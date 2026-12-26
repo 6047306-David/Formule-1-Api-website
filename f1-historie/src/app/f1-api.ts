@@ -19,4 +19,10 @@ export class F1Api {
   getRaceResults(raceId: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', raceid: raceId}});
   }
+  getDriverStandings(year: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'driverstandings', year} });
+  }
+  getConstructorStandings(year: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'constructorstandings', year} });
+  }
 }
