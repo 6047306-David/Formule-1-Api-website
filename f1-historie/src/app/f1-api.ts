@@ -13,4 +13,7 @@ export class F1Api {
   getRaces(year: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'races', year }});
   }
+  getResults(year: number){
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', year }});
+  }
 }
