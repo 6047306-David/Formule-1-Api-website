@@ -1,0 +1,41 @@
+<a routerLink="/coureurs" class="d-inline-flex align-items-center mb-2">
+    <span class="material-icons">chevron_left</span> Terug naar coureurs
+</a>
+
+@if (driver(); as d) {
+    <header class="mb-3">
+        <h1 class="h3">{{ d.forename }} {{ d.surname }} </h1>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nationaliteit</dt>
+            <dd class="col-sm-9">{{ d.nationality }}</dd>
+            <dt class="col-sm-3">Geboortedatum</dt>
+            <dd class="col-sm-9">{{ d.date_of_birth | date: 'dd-MM-yyyy' }}</dd>
+            <dt class="col-sm-3">Meer informatie</dt>
+            <dd class="col-sm-9"><a [href]="d.wikipedia" target="_blank" rel="noopener">Wikipedia</a></dd>
+        </dl>
+    </header>
+}
+<h2 class="h5">Resultaten ({{ results().length}} races)</h2>
+
+<section class="table-responsive race-table">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr><th>Jaar</th><th>Race</th><th>Team</th><th>Start</th><th>Pos</th><th>Punten</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            @for (r of results(); track r.resultid) {
+                <tr>
+                    <td> {{ r.year }}</td>
+                    <td><a [routerLink] = "['/race', r.raceid]">{{ r.race }}</a></td>
+                    <td>{{ r.constructor }}</td>
+                    <td>{{ r.grid }}</td>
+                    <td>{{ r.position }}</td>
+                    <td>{{ r.points }}</td>
+                    <td>{{ r.status }}</td>
+                </tr>
+            } @empty {
+                <tr><td colspan="7">Geen resultaten gevonden voor deze coureur</td></tr>
+            }
+        </tbody>
+    </table>
+</section>

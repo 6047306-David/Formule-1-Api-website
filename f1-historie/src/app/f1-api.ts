@@ -25,4 +25,13 @@ export class F1Api {
   getConstructorStandings(year: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'constructorstandings', year} });
   }
+  getDrivers() {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'drivers'} });
+  }
+  getDriver(driverId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'drivers', driverid: driverId} });
+  }
+  getDriverResults(driverId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', driverid: driverId} });
+  }
 }
