@@ -1,6 +1,6 @@
-<a routerLink="/seizoenen" class="d-inline-flex align-items-center mb-2">
-    <span class="material-icons">chevron_left</span> Terug naar seizoenen    
-</a>
+<button type="button" class="btn btn-link d-inline-flex align-items-center mb-2 ps-0" (click)="terug()">
+    <span class="material-icons">chevron_left</span> Terug
+</button>
 
 <header class="mb-3">
     <h1 class="h3">{{ results()[0]?.race }} {{ results()[0]?.year }}</h1>

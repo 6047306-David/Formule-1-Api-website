@@ -5,6 +5,7 @@ import { Standings } from './standings/standings';
 import { Drivers } from './drivers/drivers';
 import { DriverDetail } from './driver-detail/driver-detail';
 import { Circuits } from './circuits/circuits';
+import { CircuitDetail } from './circuit-detail/circuit-detail';
 import { Teams } from  './teams/teams';
 export const routes: Routes = [
     { path: '', redirectTo: 'seizoenen', pathMatch: 'full'},
@@ -14,5 +15,6 @@ export const routes: Routes = [
     { path: 'coureurs', component: Drivers},
     { path: 'coureurs/:id', component: DriverDetail},
     { path: 'circuits', component: Circuits},
+    { path: 'circuits/:id', component: CircuitDetail},
     { path: 'teams', component: Teams},
 ];

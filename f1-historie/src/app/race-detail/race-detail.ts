@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, Location } from '@angular/common';
 import { ActivatedRoute, RouterLink} from '@angular/router';
 import { F1Api } from '../f1-api';
 
@@ -13,6 +13,7 @@ import { F1Api } from '../f1-api';
 export class RaceDetail {
   private api = inject(F1Api);
   private route = inject(ActivatedRoute);
+  private location = inject(Location);
 
   results = signal<any[]>([]);
 
@@ -24,4 +25,7 @@ export class RaceDetail {
       this.results.set(data);
     });
   }
+   terug(){
+      this.location.back();
+    }
 }

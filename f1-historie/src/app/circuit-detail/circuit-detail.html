@@ -1,0 +1,42 @@
+<a routerLink="/circuits" class="d-inline-flex align-items-center mb-2">
+    <span class="material-icons">chevron_left</span>Terug naar circuits
+</a>
+@if (circuit(); as c) {
+    <header class="mb-3">
+        <h1 class="h3">{{ c.name }}</h1>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Plaats</dt>
+            <dd class="col-sm-9">{{ c.locality }} </dd>
+            <dt class="col-sm-3">Land</dt>
+            <dd class="col-sm-9">{{ c.country }}</dd>
+            <dt class="col-sm-3">Meer informatie</dt>
+            <dd class="col-sm-9"><a [href]="c.wikipedia" target="_blank" rel="noopener">Wikipedia</a></dd>
+        </dl>
+    </header>
+}
+<h2 class="h5">Gereden races ({{ races().length }})</h2>
+
+<section class="table-responsive race-table">
+    <table class="table-hover align-middle mb-0">
+        <thead>
+            <tr><th>Jaar</th><th>Race</th><th>Datum</th><th></th></tr>
+        </thead>
+        <tbody>
+            @for (race of races(); track race.raceid) {
+                <tr>
+                    <td>{{ race.year }}</td>
+                    <td><a [routerLink]="['/race', race.raceid]">{{ race.name }}</a></td>
+                    <td>{{ race.race_date | date: 'dd-MM-yyyy'}}</td>
+                    <td>{{ winners()[race.raceid] }}</td>
+                    <td class="text-end">
+                        <a [routerLink]="['/race', race.raceid]" aria-label="Bekijk uitslag">
+                            <span class="material-icons">chevron_right</span>
+                        </a>
+                    </td>
+                </tr>
+            }@empty {
+                <tr><td colspan="5">Geen races gevonden voor dit circuit.</td></tr>
+            }
+        </tbody>
+    </table>
+</section>

@@ -34,4 +34,13 @@ export class F1Api {
   getDriverResults(driverId: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', driverid: driverId} });
   }
+  getCircuits() {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'circuits' } });
+  }
+  getCircuit(circuitId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'circuits', circuitid: circuitId } });
+  }
+  getCircuitRaces(circuitId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'races', circuitid: circuitId} });
+  }
 }
