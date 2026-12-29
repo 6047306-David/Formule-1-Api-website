@@ -54,3 +54,7 @@ body{
 .rij-1 { --bs-table-bg: #fef3c7; }
 .rij-2 { --bs-table-bg: #e5e7eb; }
 .rij-3 { --bs-table-bg: #ffedd5;}
+
+.rij-klik {
+    cursor: pointer;
+}

@@ -1,36 +1,43 @@
 <header class="d-flex justify-content-between align-items-end mb-3">
-    <h1 class="h3">Circuits</h1>
-    <label class="text-secondary small">
-    Kies een land 
+  <h1 class="h3">Circuits</h1>
+  <label class="text-secondary small">
+    Filter op land
     <select #landSelect class="form-select" (change)="country.set(landSelect.value)">
-        <option value="">Alle landen</option>
-        @for (land of countries(); track land) {
-            <option [value]="land">{{ land }}</option>
-        }
+      <option value="">Alle landen</option>
+      @for (land of countries(); track land) {
+        <option [value]="land">{{ land }}</option>
+      }
     </select>
   </label>
 </header>
 
-<section class="table-responsive race-table">
+<section class="row g-3">
+  <section class="col-lg-6 table-responsive race-table">
     <table class="table table-hover align-middle mb-0">
-        <thead>
-            <tr><th>Circuit</th><th>Plaats</th><th>Land</th><th>Meer informatie</th></tr>
-        </thead>
-        <tbody>
-            @for (c of filtered(); track c.circuitid) {
-                <tr>
-                    <td>{{ c.name }}</td>
-                    <td>{{ c.locality }}</td>
-                    <td>{{ c.country }}</td>
-                    <td class="text-end">
-                        <a [routerLink]="['/circuits', c.circuitid]" aria-label="Bekijk circuit">
-                            <span class="material-icons">chevron_right</span>
-                        </a>
-                    </td>
-                </tr>
-            } @empty {
-                <tr><td colspan="4">Geen circuits gevonden voor dit land.</td></tr>
-            }
-        </tbody>
+      <thead>
+        <tr><th>Naam</th><th>Plaats</th><th>Land</th></tr>
+      </thead>
+      <tbody>
+        @for (c of filtered(); track c.circuitid) {
+          <tr class="rij-klik" (click)="kies(c)" [class.table-active]="selected()?.circuitid === c.circuitid">
+            <td><button type="button" class="btn btn-link p-0 text-start" (click)="kies(c)">{{ c.name }}</button></td>
+            <td>{{ c.locality }}</td>
+            <td>{{ c.country }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3">Geen circuits gevonden voor dit land.</td></tr>
+        }
+      </tbody>
     </table>
+  </section>
+
+  <aside class="col-lg-6">
+    @if (selected(); as c) {
+      <h2 class="h5 text-secondary text-uppercase">Gekozen circuit</h2>
+      <h3 class="h4">{{ c.name }}</h3>
+      <p class="text-secondary">{{ c.locality }}, {{ c.country }}</p>
+    } @else {
+      <p class="text-secondary">Klik op een circuit om de races en winnaars te zien.</p>
+    }
+  </aside>
 </section>
