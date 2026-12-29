@@ -1,1 +1,31 @@
-<p>teams works!</p>
+<header class="mb-3">
+    <h1 class="h3">Teams</h1>
+    <label class="text-secondary small w-100">
+        Zoek een team
+        <input #zoek type="search" class="from-control" placeholder="Zoek een team" (input)="search.set(zoek.value)">
+    </label>
+</header>
+
+<section clas="table-responsive race-table">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr><th>Team</th><th>Nationaliteit</th><th>Meer informatie</th></tr>
+        </thead>
+        <tbody>
+            @for (t of filtered(); track t.constructorid) {
+                <tr>
+                    <td><a [routerLink]="['/teams', t.constructorid]">{{ t.name }}</a></td>
+                    <td>{{ t.nationality }}</td>
+                    <td><a [href]="t.wikipedia" target="_blank" rel="noopener">Wikipedia</a></td>
+                    <td class="text-end">
+                        <a [routerLink]="['/teams', t.constructorid]" aria-label="Bekijk teamhistorie">
+                            <span class="material-icons">chevron_right</span>
+                        </a>
+                    </td> 
+                </tr>
+            } @empty {
+                <tr><td colspan="3">Geen teams gevonden voor deze zoekopdracht.</td></tr>
+            }
+        </tbody>
+    </table>
+</section>

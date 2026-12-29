@@ -43,4 +43,16 @@ export class F1Api {
   getCircuitRaces(circuitId: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'races', circuitid: circuitId} });
   }
+  getConstructors(){
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'constructors' }} );  
+  }
+  getConstructor(){
+    return this.getConstructors();
+  }
+  getTeamStandings(constructorId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'constructorstandings', constructorid: constructorId } });
+  }
+  getTeamResults(constructorId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', constructorid: constructorId } });
+  }
 }
