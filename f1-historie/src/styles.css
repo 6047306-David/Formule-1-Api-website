@@ -38,3 +38,19 @@ body{
 .race-table a:hover {
     text-decoration: underline;
 }
+.podium-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.podium-1 { background: #fef3c7; min-height: 136px; }
+.podium-2 { background: #e5e7eb; min-height: 112px; }
+.podium-3 { background: #ffedd5; min-height: 96px;}
+
+.podium-nr {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+.rij-1 { --bs-table-bg: #fef3c7; }
+.rij-2 { --bs-table-bg: #e5e7eb; }
+.rij-3 { --bs-table-bg: #ffedd5;}

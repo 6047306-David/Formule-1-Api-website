@@ -1,5 +1,6 @@
 import { Injectable, inject } from  '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { race } from 'rxjs/operators';
 
 
 @Injectable({ providedIn: 'root'})
@@ -18,6 +19,9 @@ export class F1Api {
   }
   getRaceResults(raceId: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'results', raceid: raceId}});
+  }
+  getRace(raceId: number) {
+    return this.http.get<any[]>(this.baseUrl, { params: { data: 'races', raceid: raceId} });
   }
   getDriverStandings(year: number) {
     return this.http.get<any[]>(this.baseUrl, { params: { data: 'driverstandings', year} });
