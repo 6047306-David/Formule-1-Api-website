@@ -58,3 +58,7 @@ body{
 .rij-klik {
     cursor: pointer;
 }
+.kaart-nr { width: 2rem; }
+.kaart-1 { background: #fef3c7; }
+.kaart-2 { background: #e5e7eb; }
+.kaart-3 { background: #ffedd5; }

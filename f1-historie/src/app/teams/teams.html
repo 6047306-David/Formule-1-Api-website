@@ -6,7 +6,7 @@
     </label>
 </header>
 
-<section clas="table-responsive race-table">
+<section clas="table-responsive race-table d-none d-md-block">
     <table class="table table-hover align-middle mb-0">
         <thead>
             <tr><th>Team</th><th>Nationaliteit</th><th>Meer informatie</th></tr>
@@ -29,3 +29,18 @@
         </tbody>
     </table>
 </section>
+<ul class="list-unstyled d-md-none">
+    @for(t of filtered(); track t.constructorid) {
+        <li class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+            <article>
+                <a [routerLink]="['/teams', t.constructorid]" class="fw-bold">{{ t.name }}</a>
+                <p class="text-secondary small mb-0">{{ t.nationality }}</p>
+            </article>
+            <a [routerLink]="['/teams', t.constructorid]" aria-label="Bekijk teamhistorie">
+                <span class="material-icons">chevron_right</span>
+            </a>
+        </li>
+    } @empty {
+        <li>Geen teams gevonden voor deze zoekopdracht</li>
+    }
+</ul>

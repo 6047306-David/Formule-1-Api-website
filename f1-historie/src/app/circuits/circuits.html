@@ -1,5 +1,5 @@
-<header class="d-flex justify-content-between align-items-end mb-3">
-  <h1 class="h3">Circuits</h1>
+<header class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+  <h1 class="h3 mb-0">Circuits</h1>
   <label class="text-secondary small">
     Filter op land
     <select #landSelect class="form-select" (change)="country.set(landSelect.value)">
@@ -12,26 +12,28 @@
 </header>
 
 <section class="row g-3">
-  <section class="col-lg-6 table-responsive race-table">
-    <table class="table table-hover align-middle mb-0">
-      <thead>
-        <tr><th>Naam</th><th>Plaats</th><th>Land</th></tr>
-      </thead>
-      <tbody>
-        @for (c of filtered(); track c.circuitid) {
-          <tr class="rij-klik" (click)="kies(c)" [class.table-active]="selected()?.circuitid === c.circuitid">
-            <td><button type="button" class="btn btn-link p-0 text-start" (click)="kies(c)">{{ c.name }}</button></td>
-            <td>{{ c.locality }}</td>
-            <td>{{ c.country }}</td>
-          </tr>
-        } @empty {
-          <tr><td colspan="3">Geen circuits gevonden voor dit land.</td></tr>
-        }
-      </tbody>
-    </table>
+  <section class="col-lg-6 d-none d-md-block">
+    <section class="table-responsive race-table">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr><th>Naam</th><th>Plaats</th><th>Land</th></tr>
+        </thead>
+        <tbody>
+          @for (c of filtered(); track c.circuitid) {
+            <tr class="rij-klik" (click)="kies(c)" [class.table-active]="selected()?.circuitid === c.circuitid">
+              <td><button type="button" class="btn btn-link p-0 text-start" (click)="kies(c)">{{ c.name }}</button></td>
+              <td>{{ c.locality }}</td>
+              <td>{{ c.country }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3">Geen circuits gevonden voor dit land.</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
   </section>
 
-  <aside class="col-lg-6">
+  <aside id="paneel" class="col-lg-6 d-none d-md-block">
     @if (selected(); as c) {
       <h2 class="h5 text-secondary text-uppercase">Gekozen circuit</h2>
       <h3 class="h4">{{ c.name }}</h3>
@@ -48,7 +50,7 @@
               <tr>
                 <td>{{ race.year }}</td>
                 <td><a [routerLink]="['/race', race.raceid]">{{ race.name }}</a></td>
-                <td> {{ winners()[race.raceid] }}</td>
+                <td>{{ winners()[race.raceid] }}</td>
               </tr>
             } @empty {
               <tr><td colspan="3">Geen races gevonden voor dit circuit.</td></tr>
@@ -61,3 +63,25 @@
     }
   </aside>
 </section>
+<ul class="list-unstyled d-md-none">
+  @for (c of filtered(); track c.circuitid) {
+    <li class="border rounded p-3 mb-2">
+      <button type="button" class="btn btn-link p-0 text-start fw-bold" (click)="kies(c)">{{ c.name }}</button>
+      <p class="text-secondary small mb-0">{{ c.locality }} · {{ c.country }}</p>
+      @if (selected()?.circuitid === c.circuitid) {
+        <ul class="list-unstyled mt-2 mb-0 small">
+          @for (race of races(); track race.raceid) {
+            <li class="border-top py-2">
+              <a [routerLink]="['/race', race.raceid]">{{ race.year }} · {{ race.name }}</a>
+              <span class="d-block text-secondary">Winnaar: {{ winners()[race.raceid] }}</span>
+            </li>
+          } @empty {
+            <li class="border-top py-2">Geen races gevonden voor dit circuit.</li>
+          }
+        </ul>
+      }
+    </li>
+  } @empty {
+    <li>Geen circuits gevonden voor dit land.</li>
+  }
+</ul>

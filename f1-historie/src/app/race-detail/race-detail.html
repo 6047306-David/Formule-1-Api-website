@@ -12,7 +12,7 @@
   }
 </header>
 
-<section class="d-flex align-items-end gap-3 mb-4" aria-label="Podium">
+<section class="d-none d-md-flex align-items-end gap-3 mb-4" aria-label="Podium">
   @for (p of podium(); track p.resultid) {
     <article class="podium-card flex-fill text-center border rounded p-3" [class]="'podium-' + p.position">
       <p class="podium-nr mb-1">{{ p.position }}</p>
@@ -22,7 +22,7 @@
   }
 </section>
 
-<section class="table-responsive race-table">
+<section class="table-responsive race-table d-none d-md-block">
   <table class="table align-middle mb-0">
     <thead>
       <tr>
@@ -45,3 +45,17 @@
     </tbody>
   </table>
 </section>
+<ul class="list-unstyled d-md-none">
+  @for (result of results(); track result.resultid; let i = $index) {
+    <li class="border rounded p-2 mb-2 d-flex align-items-center gap-3" [class.kaart-1]="i === 0" [class.kaart-2]="i === 1" [class.kaart-3]="i === 2">
+      <span class="fs-5 fw-bold kaart-nr">{{ result.position }}</span>
+      <article>
+        <a [routerLink]="['/coureurs', result.driverid]" class="fw-bold">{{ result.forename }} {{ result.surname }}</a>
+        <a [routerLink]="['/teams', result.constructorid]" class="d-block text-secondary small">{{ result.constructor }}</a>
+        <p class="small mb-0">Start {{ result.grid }} . {{ result.points | number: '1.0-1' }} pnt . {{result.status }}</p>
+      </article>
+    </li>
+  } @empty {
+    <li>Geen uitslag gevonden voor deze race.</li>
+  }
+</ul>

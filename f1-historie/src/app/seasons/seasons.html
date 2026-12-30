@@ -1,8 +1,8 @@
-<header class="d-flex justify-content-between align-items-end mb-3">
-    <h1 class="h3">Races in seizoen {{ year() }}</h1>
+<header class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <h1 class="h3 mb-0 ">Races in seizoen {{ year() }}</h1>
     <label class="text-secondary small">
         Kies een jaar (1950-2025)
-        <select #yearSelect class="from-select" (change)="loadRaces(yearSelect.value)">
+        <select #yearSelect class="form-select" (change)="loadRaces(yearSelect.value)">
             @for (s of seasons(); track s.year){
                 <option [value]="s.year" [selected]="s.year === year()">{{ s.year }}</option>
             }
@@ -10,7 +10,7 @@
     </label>
 </header>
 
-<section class="table-responsive race-table">
+<section class="table-responsive race-table d-none d-md-block">
     <table class="table table-hover align-middle mb-0">
         <thead>
             <tr><th>Ronde</th><th>Race</th><th>Datum</th><th>Circuit</th><th>Winnaar</th><th></th></tr>
@@ -35,3 +35,20 @@
         </tbody>
     </table>
 </section>
+<ul class="list-unstyled d-md-none">
+  @for (race of races(); track race.raceid) {
+    <li class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+      <article>
+        <p class="text-secondary small mb-1">Ronde {{ race.round_number }} · {{ race.race_date | date:'dd-MM-yyyy' }}</p>
+        <a [routerLink]="['/race', race.raceid]" class="fw-bold">{{ race.name }}</a>
+        <p class="text-secondary small mb-1">{{ race.circuit }}</p>
+        <p class="small mb-0">Winnaar: {{ winners()[race.raceid] }}</p>
+      </article>
+      <a [routerLink]="['/race', race.raceid]" aria-label="Bekijk uitslag">
+        <span class="material-icons">chevron_right</span>
+      </a>
+    </li>
+  } @empty {
+    <li>Geen races gevonden voor dit jaar.</li>
+  }
+</ul>
