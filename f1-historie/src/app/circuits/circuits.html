@@ -36,6 +36,26 @@
       <h2 class="h5 text-secondary text-uppercase">Gekozen circuit</h2>
       <h3 class="h4">{{ c.name }}</h3>
       <p class="text-secondary">{{ c.locality }}, {{ c.country }}</p>
+
+      <h4 class="h6">Gereden races en winnaars ({{ races().length }})</h4>
+      <section class="table-responsive race-table">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr><th>Jaar</th><th>Race</th><th>Winnaar</th></tr>
+          </thead>
+          <tbody>
+            @for (race of races(); track race.raceid) {
+              <tr>
+                <td>{{ race.year }}</td>
+                <td><a [routerLink]="['/race', race.raceid]">{{ race.name }}</a></td>
+                <td> {{ winners()[race.raceid] }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3">Geen races gevonden voor dit circuit.</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
     } @else {
       <p class="text-secondary">Klik op een circuit om de races en winnaars te zien.</p>
     }

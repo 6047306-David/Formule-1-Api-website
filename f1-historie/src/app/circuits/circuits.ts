@@ -1,9 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { F1Api } from '../f1-api';
 
 @Component({
   selector: 'app-circuits',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './circuits.html',
   styleUrl: './circuits.css',
 })
@@ -13,6 +15,8 @@ export class Circuits {
   circuits = signal<any[]>([]);
   country = signal('');
   selected = signal<any>(null);
+  races = signal<any[]>([]);
+  winners = signal<Record<string,string>>({});
 
   countries = computed(() =>
     [...new Set(this.circuits().map(c => c.country))].sort()
@@ -34,5 +38,34 @@ export class Circuits {
 
   kies(circuit: any) {
     this.selected.set(circuit);
+    this.races.set([]);
+    this.winners.set({});
+
+    this.api.getCircuitRaces(+circuit.circuitid).subscribe(data => {
+      if (this.selected()?.circuitid !== circuit.circuitid){
+        return;
+      }
+      const races = [...data].sort((a, b) => +b.year - +a.year);
+      this.races.set(races);
+
+      if (races.length === 0) {
+        return;
+      }
+      forkJoin(races.map(race => this.api.getRaceResults(+race.raceid))).subscribe(all => {
+        if (this.selected()?.circuitid !== circuit.circuitid) {
+          return;
+        }
+
+        const winners: Record<string, string> = {};
+        for (const results of all) {
+          for (const result of results) { 
+            if (result.position === '1') {
+              winners[result.raceid] = result.forename + ' ' + result.surname;
+            }
+          }
+        }
+        this.winners.set(winners);
+      });
+    });
   }
 }
