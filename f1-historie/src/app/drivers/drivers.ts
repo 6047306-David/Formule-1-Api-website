@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { F1Api } from '../f1-api';
 
 @Component({
@@ -11,6 +12,7 @@ import { F1Api } from '../f1-api';
 })
 export class Drivers {
   private api = inject(F1Api);
+  private pageMeta = inject(Meta);
 
   drivers = signal<any[]>([]);
   search = signal('');
@@ -23,6 +25,10 @@ export class Drivers {
   });
 
   constructor(){
+    this.pageMeta.updateTag({
+      name: 'description',
+      content: 'Ontdek Formule 1-coureurs en bekijk hun profielen en racegeschiedenis.',
+    });
     this.api.getDrivers().subscribe(data => {
       console.log('Coureurs', data.length);
       this.drivers.set(data);

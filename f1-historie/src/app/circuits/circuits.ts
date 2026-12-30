@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 import { F1Api } from '../f1-api';
 
@@ -11,6 +12,7 @@ import { F1Api } from '../f1-api';
 })
 export class Circuits {
   private api = inject(F1Api);
+  private pageMeta = inject(Meta);
 
   circuits = signal<any[]>([]);
   country = signal('');
@@ -31,6 +33,10 @@ export class Circuits {
   });
 
   constructor() {
+    this.pageMeta.updateTag({
+      name: 'description',
+      content: 'Ontdek Formule 1-circuits, waar ze liggen en welke races er zijn verreden.',
+    });
     this.api.getCircuits().subscribe(data => {
       this.circuits.set(data);
     });

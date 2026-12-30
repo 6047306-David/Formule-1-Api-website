@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { F1Api } from '../f1-api';
 
 @Component({
@@ -10,6 +11,7 @@ import { F1Api } from '../f1-api';
 })
 export class Teams {
   private api = inject(F1Api);
+  private pageMeta = inject(Meta);
 
   teams = signal<any[]>([]);
   search= signal('');
@@ -20,6 +22,10 @@ export class Teams {
   });
 
   constructor() {
+    this.pageMeta.updateTag({
+      name: 'description',
+      content: 'Ontdek Formule 1-teams en bekijk hun profielen en resultaten.',
+    });
     this.api.getConstructors().subscribe(data => {
       console.log('teams', data.length);
       this.teams.set(data); 

@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink} from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 import { F1Api } from  '../f1-api';
 
@@ -14,16 +15,29 @@ import { F1Api } from  '../f1-api';
 export class CircuitDetail {
   private api = inject(F1Api);
   private route = inject(ActivatedRoute);
+  private pageMeta = inject(Meta);
+  private pageTitle = inject(Title);
 
   circuit = signal<any>(null);
   races = signal<any[]>([]);
   winners = signal<Record<string, string>>({});
 
   constructor() {
+    this.pageMeta.updateTag({
+      name: 'description',
+      content: 'Ontdek de geschiedenis en Formule 1-races van dit circuit.',
+    });
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.api.getCircuit(id).subscribe(data => {
       this.circuit.set(data[0]);
+      if (data[0]?.name) {
+        this.pageTitle.setTitle(`${data[0].name} circuit | F1 Historie`);
+        this.pageMeta.updateTag({
+          name: 'description',
+          content: `Ontdek ${data[0].name} in ${data[0].location}, ${data[0].country}, en bekijk de Formule 1-races op dit circuit.`,
+        });
+      }
     });
 
     this.api.getCircuitRaces(id).subscribe(data => {
