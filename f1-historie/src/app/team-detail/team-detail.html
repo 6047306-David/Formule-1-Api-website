@@ -7,7 +7,7 @@
     <p class="text-secondary mb-0">{{ seasons().length }} seizoenen</p>
 </header>
 
-<section class="table-responsive race-table">
+<section class="table-responsive race-table d-none d-md-block">
     <table class="table table-hover align-middle mb-0">
         <thead>
             <tr><th>Seizoen</th><th>Eindpositie</th><th>Punten</th><th>Coureurs</th></tr>
@@ -26,3 +26,14 @@
         </tbody>
     </table>
 </section>
+
+<ul class="list-unstyled d-md-none">
+  @for (s of seasons(); track s.year) {
+    <li class="border rounded p-2 mb-2">
+      <p class="fw-bold mb-0">{{ s.year }} <span class="fw-normal text-secondary">· Eindpositie {{ s.position }} · {{ s.points }} pnt</span></p>
+      <p class="small mb-0">{{ s.drivers.join(', ') }}</p>
+    </li>
+  } @empty {
+    <li>Geen seizoenen gevonden voor dit team.</li>
+  }
+</ul>
