@@ -40,8 +40,8 @@
     </table>
 </section>
 <ul class="list-unstyled d-md-none">
-    @for (r of results(); track r.resultsid) {
-        <li class="border" rounded p-2 mb-2>
+    @for (r of results(); track r.resultid) {
+        <li class="border rounded p-2 mb-2">
             <p class="mb-0">
                 <span class="text-secondary">{{ r.year }} .</span>
                 <a [routerLink]="['/race', r.raceid]" class="fw-bold">{{ r.race }}</a>
